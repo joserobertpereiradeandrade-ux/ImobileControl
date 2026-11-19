@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImobiControl — Plataforma de Gestão Imobiliária & Locação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER / TOPBAR -->
+    <header class="app-header">
+        <div class="brand">
+            <span style="font-size: 1.5rem;">🏢</span> ImobiControl
+        </div>
+        <div class="header-actions">
+            <div class="role-switcher">
+                <span>Papel (RBAC):</span>
+                <select id="roleSelector">
+                    <option value="ADMIN">Administrador</option>
+                    <option value="GESTOR">Gestor Imobiliário</option>
+                    <option value="CORRETOR">Corretor</option>
+                    <option value="PROPRIETARIO">Proprietário</option>
+                    <option value="INTERESSADO">Interessado</option>
+                </select>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="navigateTo('public_catalog')">🌐 Portal Público</button>
+            <button class="btn btn-primary btn-sm" onclick="navigateTo('admin_dashboard')">⚙️ Painel Admin</button>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <a class="nav-item active" data-view="public_catalog">
+                <span>🌐</span> Catálogo Público
+            </a>
+            <div style="height: 1px; background: #eee; margin: 8px 0;"></div>
+            <div style="padding: 4px 24px; font-size: 0.75rem; font-weight: 700; color: #888;">ÁREA ADMINISTRATIVA</div>
+            <a class="nav-item" data-view="admin_dashboard">
+                <span>📊</span> Dashboard
+            </a>
+            <a class="nav-item" data-view="admin_properties">
+                <span>🏢</span> Imóveis
+            </a>
+            <a class="nav-item" data-view="admin_crm">
+                <span>👥</span> CRM & Leads
+            </a>
+            <a class="nav-item" data-view="admin_visits">
+                <span>📅</span> Visitas
+            </a>
+            <a class="nav-item" data-view="admin_contracts">
+                <span>📄</span> Contratos
+            </a>
+            <a class="nav-item" data-view="admin_financial">
+                <span>💲</span> Financeiro
+            </a>
+            <a class="nav-item" data-view="admin_portals">
+                <span>🔌</span> Portais
+            </a>
+        </aside>
+
+        <!-- MAIN VIEW CONTAINER -->
+        <main class="main-content" id="viewContainer">
+            <!-- Renderizado dinamicamente via app.js -->
+        </main>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
